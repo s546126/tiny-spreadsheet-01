@@ -31,10 +31,10 @@ LEFT:a=>sd(a,1),RIGHT:a=>sd(a),
 LEN:a=>T(a[0]()).length,
 DATE:a=>{let[y,o,d]=a.map(W),M=y*12+o-1,k=m.floor(M/4800),s=Date.UTC(2e3,M-k*4800,1)/864e5+25569+(k-5)*146097+d-1;return y<1900||y>9999||s<61||s>2958465?Z(Y):s},
 YEAR:a=>pt(a,0),MONTH:a=>pt(a,1),DAY:a=>pt(a,2)},
-bn=(o,a,b,x,y)=>o=='&'?T(a())+T(b()):'=<>'.includes(o[0])?eval(Q(C(a()),C(b()))+(o=='='?'==':o=='<>'?'!=':o)+0):(x=N(a()),y=N(b()),o=='/'?y==0?Z(Dv):U(x/y):o=='^'?x!=0||y>0?U(x**y):Z(y<0?Dv:Y):U(o=='+'?x+y:o=='-'?x-y:x*y)),
+bn=(o,a,b,x,y)=>o=='&'?T(a())+T(b()):o>';'&o<'?'?eval(Q(C(a()),C(b()))+(o=='='?'==':o=='<>'?'!=':o)+0):(x=N(a()),y=N(b()),o=='/'?y==0?Z(Dv):U(x/y):o=='^'?x!=0||y>0?U(x**y):Z(y<0?Dv:Y):U(o=='+'?x+y:o=='-'?x-y:x*y)),
 OP=['= <> < > <= >=','&','+ -','* /','^'].map(x=>x.split(' ')),
 p=l=>{let a;if(l>4){a=u();while(k[i]=='%'){i++;let b=a;a=()=>N(b())/100}return a}a=p(l+1);while(OP[l].includes(k[i])){let o=k[i++],x=a,y=p(l+1);a=()=>bn(o,x,y)}return a},
-u=(g=k[i++],a,w,h,n)=>{if(g=='-')return a=u(),()=>0-N(a());if(g=='+')return a=u(),()=>a();if(g=='(')return a=p(0),i++,a;if(g[1])return a=+g[1],()=>a;if(g[3])return a=g[3].slice(1,-1).replaceAll('""','"'),()=>a
+u=(g=k[i++],a,w,h,n)=>{if(g=='-'|g=='+')return a=u(),g>'+'?()=>0-N(a()):()=>a();if(g=='(')return a=p(0),i++,a;if(g[1])return a=+g[1],()=>a;if(g[3])return a=g[3].slice(1,-1).replaceAll('""','"'),()=>a
 if(g[5]){let[a,b=a]=g[5].replaceAll('$','').split(':').map(z=>[z.charCodeAt()-64,+z.slice(1)]),q=[m.min(a[0],b[0]),m.min(a[1],b[1]),m.max(a[0],b[0]),m.max(a[1],b[1])],f=g[6]?()=>Z(V):()=>cv(...a);S.push(f.q=q);return f}
 w=g[7].toUpperCase();if(k[i]=='('){i++;a=[];if(k[i]==')')i++;else do a.push(p(0));while(k[i++]==',');h=F[w];n='IF23VLOOKUP34INDEX23MATCH23LEFT12RIGHT12LEN11DATE33YEAR11MONTH11DAY11'.match(w+'(.)(.)');return h?()=>(n&&(a.length<n[1]||a.length>n[2])&&Z(V),h(a)):()=>Z(Nm)}
 return w=='TRUE'?()=>!0:w=='FALSE'?()=>!1:()=>Z(Nm)}
